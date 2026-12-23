@@ -19,8 +19,7 @@ favicon.png  the browser-tab icon
 
 Search the project for these (Ctrl+Shift+F / Cmd+Shift+F):
 
-- `[CHROME WEB STORE LINK]`: the **Add to Chrome** button at the bottom. The other Add to Chrome buttons scroll down to it.
-- `[YEAR]`: in the footer.
+- **When the Chrome Web Store approves StarNotate:** in `index.html`, change the three "Coming soon" buttons back to "Add to Chrome", and point the bottom one at your store link instead of the email link.
 
 ## Easy changes
 
