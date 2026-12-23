@@ -1,0 +1,282 @@
+/* StarNotate for YouTube */
+.ysm-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+}
+#movie_player.ad-showing .ysm-layer { display: none; }
+
+/* Range rail: a thin line just above the timeline, so YouTube's own bar stays clean */
+.ysm-seg {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ysm-c, #3ea6ff) 40%, transparent);
+  box-shadow: 0 0 2px rgba(0, 0, 0, .6);
+  overflow: hidden;
+  pointer-events: none;
+}
+.ysm-fill {
+  height: 100%;
+  width: 0;
+  background: var(--ysm-c, #3ea6ff);
+}
+.ysm-seg.ysm-live, .ysm-seg.ysm-preview { background: var(--ysm-c, #3ea6ff); }
+.ysm-seg.ysm-live { animation: ysm-pulse .8s ease-in-out infinite alternate; }
+@keyframes ysm-pulse { from { opacity: .6; } to { opacity: 1; } }
+
+/* Star above the timeline */
+.ysm-star {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: 3px;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: var(--ysm-c, #3ea6ff);
+  font: 18px/1 Roboto, Arial, sans-serif;
+  text-shadow: 0 0 3px rgba(0, 0, 0, .9);
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  transition: transform .12s ease;
+}
+.ysm-star:hover { transform: translateX(-50%) scale(1.35); }
+.ysm-star.ysm-has-note::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 2px #000;
+}
+.ysm-star.ysm-recording { animation: ysm-pulse .6s ease-in-out infinite alternate; }
+
+/* Toolbar button */
+.ysm-btn.ytp-button {
+  color: #3ea6ff;
+  font: 22px/1 Roboto, Arial, sans-serif;
+  text-align: center;
+  vertical-align: top;
+}
+.ysm-btn.ytp-button:hover { filter: brightness(1.25); }
+
+/* Hover popover */
+.ysm-pop {
+  position: absolute;
+  z-index: 1000;
+  width: 300px;
+  max-width: calc(100% - 16px);
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: rgba(20, 20, 24, .96);
+  color: #eee;
+  border: 1px solid rgba(62, 166, 255, .5);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+  font: 13px/1.4 Roboto, Arial, sans-serif;
+  text-align: left;
+}
+.ysm-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; font-weight: 500; }
+.ysm-swatches { display: flex; gap: 4px; margin-left: auto; }
+.ysm-sw {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.ysm-sw:hover { transform: scale(1.2); }
+.ysm-sw-on { outline: 2px solid #fff; outline-offset: 1px; }
+.ysm-sw-custom { background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); overflow: hidden; }
+.ysm-sw-custom input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0; }
+.ysm-head-star { color: #3ea6ff; font-size: 16px; }
+.ysm-label {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #8fcbff;
+}
+.ysm-transcript, .ysm-note {
+  max-height: 120px;
+  overflow-y: auto;
+  margin-top: 2px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.ysm-muted { color: #aaa; font-size: 12px; }
+.ysm-hint { color: #888; font-size: 11px; margin-right: auto; }
+.ysm-actions, .ysm-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+.ysm-row { justify-content: flex-end; }
+
+.ysm-b {
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .08);
+  color: #eee;
+  border-radius: 14px;
+  padding: 4px 10px;
+  font: 12px/1.3 Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+.ysm-b:hover { background: rgba(255, 255, 255, .16); }
+.ysm-b-primary { background: #3ea6ff; border-color: #3ea6ff; color: #0b0b0f; font-weight: 500; }
+.ysm-b-primary:hover { background: #65b8ff; }
+.ysm-b-danger:hover { background: rgba(255, 70, 70, .3); border-color: #ff4646; }
+
+.ysm-ta {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  background: #0f0f12;
+  color: #eee;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: 13px/1.4 Roboto, Arial, sans-serif;
+}
+.ysm-ta:focus { outline: none; border-color: #3ea6ff; }
+
+/* Recording pill */
+.ysm-pill {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 6px 8px 6px 12px;
+  background: rgba(20, 20, 24, .92);
+  color: #eee;
+  border: 1px solid #3ea6ff;
+  border-radius: 20px;
+  font: 13px/1.3 Roboto, Arial, sans-serif;
+}
+.ysm-dot { width: 8px; height: 8px; border-radius: 50%; background: #3ea6ff; flex: none;
+  animation: ysm-pulse .6s ease-in-out infinite alternate; }
+.ysm-pill-label { font-weight: 500; white-space: nowrap; }
+.ysm-pill-live { color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
+
+/* Toast */
+.ysm-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 70px;
+  transform: translateX(-50%);
+  z-index: 70;
+  padding: 6px 12px;
+  background: rgba(20, 20, 24, .92);
+  color: #eee;
+  border-left: 3px solid #3ea6ff;
+  border-radius: 6px;
+  font: 13px/1.3 Roboto, Arial, sans-serif;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+.ysm-toast-out { opacity: 0; }
+
+/* Range end handle (white circle) */
+.ysm-end {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: 6px;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--ysm-c, #3ea6ff);
+  box-shadow: 0 0 3px rgba(0, 0, 0, .9);
+  cursor: ew-resize;
+  pointer-events: auto;
+  transition: transform .12s ease;
+}
+.ysm-end:hover { transform: translateX(-50%) scale(1.35); }
+.ysm-end.ysm-ghost { transform: translateX(-50%) scale(1.25); }
+.ysm-star { touch-action: none; }
+
+/* While dragging */
+html.ysm-dragging, html.ysm-dragging * { cursor: ew-resize !important; user-select: none !important; }
+html.ysm-dragging .ysm-star, html.ysm-dragging .ysm-end { transition: none; }
+.ysm-tip {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: 26px;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  background: rgba(20, 20, 24, .95);
+  color: #fff;
+  border-radius: 6px;
+  font: 12px/1.3 Roboto, Arial, sans-serif;
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* Hide YouTube's hover preview while using our stars / popover */
+#movie_player.ysm-hover .ytp-tooltip,
+#movie_player.ysm-hover [class*="ytp-tooltip"],
+#movie_player.ysm-hover [class*="fine-scrubbing"],
+#movie_player.ysm-hover [class*="ytp-progress-bar-hover"],
+html.ysm-dragging #movie_player .ytp-tooltip,
+html.ysm-dragging #movie_player [class*="ytp-tooltip"],
+html.ysm-dragging #movie_player [class*="fine-scrubbing"] {
+  display: none !important;
+}
+
+/* Belt and braces: keep the controls visible while StarNotate is in use */
+#movie_player.ysm-keep.ytp-autohide .ytp-chrome-bottom,
+#movie_player.ysm-keep.ytp-autohide .ytp-gradient-bottom {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Shared-stars banner and faint preview */
+.ysm-share {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 8px 10px 8px 14px;
+  background: rgba(20, 20, 24, .95);
+  color: #eee;
+  border: 1px solid #3ea6ff;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+  font: 13px/1.35 Roboto, Arial, sans-serif;
+}
+.ysm-share-text { min-width: 0; }
+.ysm-share-text strong { color: #fff; }
+.ysm-share-sub { color: #aaa; font-size: 12px; }
+.ysm-share .ysm-b { white-space: nowrap; }
+.ysm-star.ysm-ghost-star { opacity: .45; pointer-events: none; animation: ysm-pulse 1s ease-in-out infinite alternate; }
+.ysm-seg.ysm-ghost-seg {
+  background: repeating-linear-gradient(90deg, var(--ysm-c, #3ea6ff) 0 4px, transparent 4px 8px);
+  opacity: .6;
+}
+
+/* Captions switched on only so StarNotate can read them: keep them invisible */
+#movie_player.ysm-cc-hidden .ytp-caption-window-container,
+#movie_player.ysm-cc-hidden .caption-window {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.ysm-pill.ysm-pill-error { border-color: #ff6b5e; }
+.ysm-pill.ysm-pill-error .ysm-pill-live { color: #ffb4ad; }
