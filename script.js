@@ -1,3 +1,10 @@
+// Your Ko-fi page, e.g. 'https://ko-fi.com/starnotate'. Leave empty to hide the Ko-fi links.
+const KOFI_URL = 'https://ko-fi.com/starnotate';
+if (KOFI_URL) {
+  document.querySelectorAll('[data-kofi-link]').forEach((a) => { a.href = KOFI_URL; });
+  document.querySelectorAll('[data-kofi]').forEach((e) => { e.hidden = false; });
+}
+
 // StarNotate landing page: optional click sounds for the hero demo.
 // Browsers only allow sound after a visitor clicks, so it starts muted and the
 // "Play with sound" button turns it on. The clicks follow the demo's 40-second CSS animation.

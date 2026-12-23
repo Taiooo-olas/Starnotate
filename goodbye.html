@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorry to see you go · StarNotate</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #0b6bcb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ffffff; color: #14161b; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+  a { color: var(--accent); }
+  header { max-width: 620px; margin: 0 auto; padding: 22px 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #14161b; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; }
+  main { max-width: 620px; margin: 0 auto; padding: 8px 24px 64px; }
+  h1 { font-family: 'Space Grotesk', Inter, sans-serif; font-size: clamp(30px, 5vw, 40px); line-height: 1.15; margin: 20px 0 8px; letter-spacing: -0.01em; }
+  .lead { color: #4f5560; margin: 0 0 24px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  legend { font-weight: 600; margin-bottom: 10px; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; margin-bottom: 8px; border: 1px solid #d9dde3; border-radius: 10px; cursor: pointer; }
+  .opt:hover { border-color: #9fb6cf; }
+  .opt input { margin-top: 5px; accent-color: var(--accent); }
+  .opt:has(input:checked) { border-color: var(--accent); background: #f2f7fd; }
+  label.more { display: block; font-weight: 600; margin: 6px 0 8px; }
+  textarea { width: 100%; min-height: 96px; padding: 12px; font: inherit; font-size: 16px; border: 1px solid #c9ccd3; border-radius: 10px; resize: vertical; }
+  textarea:focus, .opt:focus-within { outline: 3px solid rgba(11,107,203,.25); outline-offset: 1px; }
+  button { margin-top: 16px; padding: 13px 26px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .err { color: #c5221f; min-height: 1.4em; margin: 10px 0 0; font-size: 15px; }
+  .thanks { padding: 22px; border-radius: 14px; background: #f3f6fa; border: 1px solid #dfe5ee; }
+  .small { color: #646a74; font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#3ea6ff"></path></svg>
+    StarNotate
+  </a>
+</header>
+<main>
+  <div id="ask">
+    <h1>Sorry to see you go</h1>
+    <p class="lead">StarNotate has been removed. Could you tell us why? It takes ten seconds and helps make it better.</p>
+    <form id="why" novalidate>
+      <fieldset>
+        <legend>Why did you remove it?</legend>
+        <label class="opt"><input type="radio" name="reason" value="Didn't work as expected"> It didn't work as I expected</label>
+        <label class="opt"><input type="radio" name="reason" value="Transcripts not good enough"> Transcripts weren't good enough</label>
+        <label class="opt"><input type="radio" name="reason" value="Hard to use"> It was hard to use</label>
+        <label class="opt"><input type="radio" name="reason" value="Missing a feature"> It's missing something I need</label>
+        <label class="opt"><input type="radio" name="reason" value="Don't need it any more"> I don't need it any more</label>
+        <label class="opt"><input type="radio" name="reason" value="Privacy concerns"> Privacy worries</label>
+        <label class="opt"><input type="radio" name="reason" value="Other"> Something else</label>
+      </fieldset>
+      <label class="more" for="details">Anything else? (optional)</label>
+      <textarea id="details" maxlength="1500" placeholder="What went wrong, or what would have made you keep it?"></textarea>
+      <button type="submit">Send</button>
+      <p id="err" class="err" role="alert"></p>
+    </form>
+  </div>
+  <div id="done" class="thanks" hidden>
+    <h1 style="margin-top:0">Thank you</h1>
+    <p style="margin:0">That really helps. If you change your mind, StarNotate will be <a href="./">here</a>.</p>
+  </div>
+  <p class="small">Your answer is anonymous: it doesn't include your email or anything from your library. Questions? <a href="mailto:starnotate@gmail.com">starnotate@gmail.com</a> · <a href="privacy.html">Privacy policy</a></p>
+</main>
+<script>
+// Where answers are sent: a Google Form with four short-answer questions
+// (Reason, Details, Version, Browser). Paste its formResponse address and entry numbers here.
+// Leave url empty and the Send button opens an email instead.
+const FEEDBACK = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSftPYQRC8u5vwm1MQAVMwiSTHpvPtHonPAMjOtGiaI491JrcQ/formResponse',
+  fields: { reason: 'entry.1736187154', details: 'entry.394112393', version: 'entry.564938175', browser: 'entry.681882552' },
+};
+
+const q = new URLSearchParams(location.search);
+const version = (q.get('v') || '').slice(0, 20);
+const browser = (q.get('b') || '').slice(0, 20);
+
+document.getElementById('why').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const reason = document.querySelector('input[name=reason]:checked')?.value || '';
+  const details = document.getElementById('details').value.trim();
+  const err = document.getElementById('err');
+  if (!reason && !details) { err.textContent = 'Pick a reason, or write a few words.'; return; }
+  err.textContent = '';
+  if (!FEEDBACK.url) {
+    const body = `Reason: ${reason}\n\n${details}\n\n(StarNotate ${version} on ${browser})`;
+    location.href = `mailto:starnotate@gmail.com?subject=${encodeURIComponent('Why I removed StarNotate')}&body=${encodeURIComponent(body)}`;
+    return;
+  }
+  const btn = e.target.querySelector('button');
+  btn.disabled = true;
+  const f = FEEDBACK.fields;
+  const data = new URLSearchParams();
+  if (f.reason) data.set(f.reason, reason);
+  if (f.details) data.set(f.details, details);
+  if (f.version) data.set(f.version, version);
+  if (f.browser) data.set(f.browser, browser);
+  try {
+    await fetch(FEEDBACK.url, { method: 'POST', mode: 'no-cors', body: data });
+    document.getElementById('ask').hidden = true;
+    document.getElementById('done').hidden = false;
+  } catch {
+    btn.disabled = false;
+    err.textContent = 'That didn\u2019t send. Check your connection and try again.';
+  }
+});
+</script>
+</body>
+</html>
