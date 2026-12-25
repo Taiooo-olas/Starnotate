@@ -7,6 +7,10 @@ index.html   the page
 styles.css   colours, fonts and the demo animation
 script.js    the optional click sounds for the demo
 favicon.png  the browser-tab icon
+goodbye.html the page shown after someone removes StarNotate
+privacy.html the privacy policy
+images/      pictures used on the page
+v/index.html the share page: StarNotate share links (starnotate.com/v/#…) open here
 ```
 
 ## Open it in VS Code
