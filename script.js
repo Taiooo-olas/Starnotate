@@ -13,7 +13,7 @@ if (KOFI_URL) {
 
   const LOOP_MS = 40000;
   // Seconds into the loop where the pointer clicks something in the demo.
-  const CLICKS = [2.0, 3.8, 6.4, 8.3, 14.5, 17.7, 22.9, 25.0, 26.3, 28.2, 32.0, 33.2];
+  const CLICKS = [2.0, 3.8, 6.4, 8.3, 14.5, 17.7, 22.9, 25.0, 26.3, 28.2, 32.0, 34.8];
 
   const button = document.getElementById('soundBtn');
   const labelOn = document.getElementById('soundOn');
