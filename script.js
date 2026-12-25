@@ -7,13 +7,13 @@ if (KOFI_URL) {
 
 // StarNotate landing page: optional click sounds for the hero demo.
 // Browsers only allow sound after a visitor clicks, so it starts muted and the
-// "Play with sound" button turns it on. The clicks follow the demo's 55-second CSS animation.
+// "Play with sound" button turns it on. The clicks follow the demo's 61-second CSS animation.
 (() => {
   'use strict';
 
-  const LOOP_MS = 55000;
+  const LOOP_MS = 61000;
   // Seconds into the loop where the pointer clicks something in the demo.
-  const CLICKS = [2.0, 3.8, 6.4, 8.3, 14.5, 17.7, 23.85, 29.9, 32.0, 33.3, 35.2, 39.0, 49.8];
+  const CLICKS = [2.0, 3.8, 6.4, 8.3, 14.5, 17.7, 23.85, 31.2, 35.9, 38.0, 39.3, 41.2, 45.0, 55.8];
 
   const button = document.getElementById('soundBtn');
   const labelOn = document.getElementById('soundOn');
